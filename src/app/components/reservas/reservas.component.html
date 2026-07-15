@@ -1,0 +1,138 @@
+<app-navbar></app-navbar>
+
+<section class="reservas-fondo py-5">
+
+  <div class="container">
+
+    <div class="text-center mb-5">
+
+      <p class="subtitulo">
+        MIS VIAJES
+      </p>
+
+      <h1>
+        Reservas realizadas
+      </h1>
+
+      <p class="text-muted">
+        Revisa la información de tus viajes y administra tus reservas.
+      </p>
+
+    </div>
+
+    <div
+      *ngIf="reservas.length === 0"
+      class="alert alert-info text-center">
+
+      Aún no hay reservas registradas.
+
+    </div>
+
+    <div
+      *ngIf="reservas.length > 0"
+      class="tabla-contenedor shadow">
+
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+          <thead>
+
+            <tr>
+              <th>Cliente</th>
+              <th>Contacto</th>
+              <th>Destino</th>
+              <th>Fecha</th>
+              <th>Personas</th>
+              <th>Precio por persona</th>
+              <th>Total</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let reserva of reservas; let i = index">
+
+              <td>
+                <div class="cliente-info">
+
+                  <div class="avatar">
+                    {{ reserva.nombre.charAt(0).toUpperCase() }}
+                  </div>
+
+                  <div>
+                    <strong>
+                      {{ reserva.nombre || 'Sin nombre' }}
+                    </strong>
+                  </div>
+
+                </div>
+              </td>
+
+              <td>
+                <div>
+                  {{ reserva.correo || 'Sin correo' }}
+                </div>
+
+                <small class="text-muted">
+                  {{ reserva.telefono || 'Sin teléfono' }}
+                </small>
+              </td>
+
+              <td>
+                <strong>
+                  {{ reserva.destino }}
+                </strong>
+              </td>
+
+              <td>
+                {{ reserva.fecha }}
+              </td>
+
+              <td>
+                {{ reserva.personas }}
+              </td>
+
+              <td>
+                {{ formatearPrecio(reserva.precioPorPersona || 0) }}
+              </td>
+
+              <td>
+                <strong class="total-reserva">
+                  {{ formatearPrecio(reserva.total || 0) }}
+                </strong>
+              </td>
+
+              <td>
+                <span class="estado-confirmada">
+                  Confirmada
+                </span>
+              </td>
+
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-outline-danger btn-sm"
+                  (click)="eliminarReserva(i)">
+
+                  Eliminar
+
+                </button>
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

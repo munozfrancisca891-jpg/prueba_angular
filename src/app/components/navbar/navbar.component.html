@@ -1,0 +1,52 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+
+  <div class="container">
+
+    <a
+      class="navbar-brand d-flex align-items-center"
+      routerLink="/inicio">
+
+      <img
+        src="/imagen/logo-viajes.png.png"
+        alt="Logo ViajesCL"
+        class="logo-navbar">
+
+      <span class="ms-2 fw-bold">
+        ViajesCL
+      </span>
+
+    </a>
+
+    <div class="d-flex gap-2">
+
+      <a
+        class="btn btn-light"
+        routerLink="/inicio">
+        Inicio
+      </a>
+
+      <a
+        class="btn btn-light"
+        routerLink="/reservas">
+        Reservas
+      </a>
+
+      <a
+        class="btn btn-light"
+        routerLink="/about">
+        Nosotros
+      </a>
+
+      <button
+        class="btn btn-danger"
+        (click)="salir()">
+
+        Cerrar sesión
+
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>

@@ -1,0 +1,50 @@
+.pantalla-bienvenida {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0d6efd, #17a2b8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+.contenido-bienvenida {
+  max-width: 750px;
+}
+
+.icono-viaje {
+  font-size: 5rem;
+  margin-bottom: 15px;
+}
+
+.contenido-bienvenida h1 {
+  font-size: 4rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.contenido-bienvenida p {
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+}
+
+.contenido-bienvenida .btn {
+  border-radius: 30px;
+  font-weight: 700;
+  transition: 0.25s;
+}
+
+.contenido-bienvenida .btn:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .contenido-bienvenida h1 {
+    font-size: 2.8rem;
+  }
+
+  .contenido-bienvenida p {
+    font-size: 1.05rem;
+  }
+}

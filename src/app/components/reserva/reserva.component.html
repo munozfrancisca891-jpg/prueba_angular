@@ -1,0 +1,225 @@
+<app-navbar></app-navbar>
+
+<section class="seccion-formulario py-5">
+
+  <div class="container">
+
+    <div class="card formulario-card shadow-lg border-0 mx-auto">
+
+      <div class="card-body p-4 p-md-5">
+
+        <div class="text-center mb-4">
+
+          <h1>Reserva tu viaje</h1>
+
+          <p class="text-muted">
+            Completa tus datos para confirmar tu reserva.
+          </p>
+
+        </div>
+
+        <div
+          *ngIf="destino"
+          class="destino-seleccionado mb-4">
+
+          <h4 class="mb-2">
+            {{ destino }}
+          </h4>
+
+          <p class="mb-0">
+            Precio por persona:
+
+            <strong>
+              {{ formatearPrecio(precioSeleccionado) }}
+            </strong>
+          </p>
+
+        </div>
+
+        <div
+          *ngIf="!destino"
+          class="alert alert-warning">
+
+          Primero debe seleccionar un destino desde Inicio.
+
+        </div>
+
+        <h5 class="titulo-seccion">
+          Datos de contacto
+        </h5>
+
+        <div class="mb-3">
+
+          <label class="form-label">
+            Nombre del cliente
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="nombre"
+            placeholder="Ingrese su nombre"
+            minlength="3"
+            maxlength="18">
+
+        </div>
+
+        <div class="mb-3">
+
+          <label class="form-label">
+            Correo electrónico
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            [ngModel]="correo"
+            (ngModelChange)="actualizarCorreo($event)"
+            (blur)="correoTocado = true; validarCorreo()"
+            placeholder="nombre@correo.com"
+            maxlength="25">
+
+          <div
+            *ngIf="errorCorreo"
+            class="text-danger mt-2">
+
+            {{ errorCorreo }}
+
+          </div>
+
+        </div>
+
+        <div class="mb-4">
+
+          <label class="form-label">
+            Teléfono
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="telefono"
+            (input)="soloNumerosTelefono($event)"
+            placeholder="Ejemplo: 912345678"
+            inputmode="numeric"
+            maxlength="9">
+
+        </div>
+
+        <hr>
+
+        <h5 class="titulo-seccion">
+          Datos del viaje
+        </h5>
+
+        <div class="mb-3">
+
+          <label class="form-label">
+            Destino
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            [value]="destino"
+            readonly>
+
+        </div>
+
+        <div class="mb-3">
+
+          <label class="form-label">
+            Fecha del viaje
+          </label>
+
+          <input
+            type="date"
+            class="form-control"
+            [ngModel]="fecha"
+            (ngModelChange)="actualizarFecha($event)"
+            [min]="fechaMinima"
+            [max]="fechaMaxima">
+
+          <div
+            *ngIf="errorFecha"
+            class="text-danger mt-2">
+
+            {{ errorFecha }}
+
+          </div>
+
+        </div>
+
+        <div class="mb-3">
+
+          <label class="form-label">
+            Cantidad de personas
+          </label>
+
+          <input
+            type="number"
+            class="form-control"
+            [(ngModel)]="personas"
+            min="1"
+            max="10">
+
+        </div>
+
+        <div
+          *ngIf="precioSeleccionado > 0"
+          class="resumen-precio mb-4">
+
+          <span>
+            Total estimado
+          </span>
+
+          <strong>
+            {{ formatearPrecio(calcularTotal()) }}
+          </strong>
+
+        </div>
+
+        <div
+          *ngIf="error"
+          class="alert alert-danger">
+
+          {{ error }}
+
+        </div>
+
+        <div
+          *ngIf="mensaje"
+          class="alert alert-success">
+
+          {{ mensaje }}
+
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary btn-lg w-100"
+          (click)="guardarReserva()">
+
+          Confirmar reserva
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<footer class="footer-viajes">
+
+  <p class="mb-1">
+    © 2026 ViajesCL
+  </p>
+
+  <p class="mb-0">
+    Desarrollado por Francisca y Jorge · INACAP
+  </p>
+
+</footer>

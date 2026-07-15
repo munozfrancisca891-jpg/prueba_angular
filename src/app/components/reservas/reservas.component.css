@@ -1,0 +1,115 @@
+.reservas-fondo {
+  min-height: calc(100vh - 70px);
+  background:
+    linear-gradient(
+      180deg,
+      #eef7ff 0%,
+      #ffffff 100%
+    );
+}
+
+.subtitulo {
+  color: #0d6efd;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.reservas-fondo h1 {
+  color: #123a63;
+  font-weight: 800;
+}
+
+.tabla-contenedor {
+  background-color: white;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+table {
+  min-width: 1250px;
+}
+
+thead {
+  background:
+    linear-gradient(
+      135deg,
+      #0d6efd,
+      #084298
+    );
+  color: white;
+}
+
+thead th {
+  padding: 18px 14px;
+  white-space: nowrap;
+  border: none;
+}
+
+tbody td {
+  padding: 16px 14px;
+  vertical-align: middle;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: #f2f8ff;
+}
+
+.cliente-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0d6efd,
+      #17a2b8
+    );
+
+  color: white;
+  font-weight: 800;
+  border-radius: 50%;
+}
+
+.total-reserva {
+  color: #0d6efd;
+  font-size: 1.05rem;
+}
+
+.estado-confirmada {
+  display: inline-block;
+  background-color: #d1e7dd;
+  color: #0f5132;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+.btn-outline-danger {
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .reservas-fondo h1 {
+    font-size: 2rem;
+  }
+
+  .tabla-contenedor {
+    border-radius: 14px;
+  }
+}

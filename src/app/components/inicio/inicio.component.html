@@ -1,0 +1,263 @@
+<app-navbar></app-navbar>
+
+<section class="hero">
+
+  <div class="hero-overlay">
+
+    <div class="container text-center">
+
+      <span class="badge bg-warning text-dark mb-3">
+        Ofertas 2026
+      </span>
+
+      <div
+        *ngIf="nombreUsuario"
+        class="bienvenida-card">
+
+        <h2>
+          👋 ¡Bienvenido/a, {{ nombreUsuario }}!
+        </h2>
+
+        <p>
+          Nos alegra verte nuevamente. Encuentra el destino perfecto para tu próxima aventura.
+        </p>
+
+      </div>
+
+      <h1>
+        Tu próxima aventura comienza aquí
+      </h1>
+
+      <p class="descripcion-hero">
+        Descubre destinos increíbles, precios convenientes y experiencias inolvidables.
+      </p>
+
+      <button
+        type="button"
+        class="btn btn-light btn-lg"
+        (click)="scrollDestinos()">
+
+        Explorar destinos
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section
+  id="destinos"
+  class="destinos-section py-5">
+
+  <div class="container">
+
+    <div class="text-center mb-5">
+
+      <p class="subtitulo">
+        DESTINOS DESTACADOS
+      </p>
+
+      <h2>
+        Elige tu próximo viaje
+      </h2>
+
+      <p class="text-muted">
+        Tenemos opciones nacionales e internacionales para todos los gustos.
+      </p>
+
+    </div>
+
+    <div class="row g-4">
+
+      <div
+        class="col-12 col-md-6 col-lg-4"
+        *ngFor="let destino of destinos">
+
+        <div class="card h-100 tarjeta-destino">
+
+          <div class="contenedor-imagen">
+
+            <img
+              [src]="destino.imagen"
+              [alt]="destino.nombre"
+              class="card-img-top imagen-destino">
+
+            <span class="etiqueta-precio">
+              Desde {{ formatearPrecio(destino.precio) }}
+            </span>
+
+          </div>
+
+          <div class="card-body d-flex flex-column">
+
+            <h3>
+              {{ destino.nombre }}
+            </h3>
+
+            <p class="text-muted">
+              {{ destino.descripcion }}
+            </p>
+
+            <div class="beneficios mb-3">
+              <span>✓ Asistencia</span>
+              <span>✓ Reserva segura</span>
+              <span>✓ Soporte</span>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-primary mt-auto"
+              (click)="reservar(destino)">
+
+              Reservar ahora
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="ventajas py-5">
+
+  <div class="container">
+
+    <div class="text-center mb-5">
+
+      <p class="subtitulo">
+        VIAJA CON CONFIANZA
+      </p>
+
+      <h2>
+        ¿Por qué elegir ViajesCL?
+      </h2>
+
+    </div>
+
+    <div class="row g-4 text-center">
+
+      <div class="col-12 col-md-4">
+        <div class="ventaja-card">
+
+          <div class="icono">
+            ✈️
+          </div>
+
+          <h4>
+            Destinos seleccionados
+          </h4>
+
+          <p>
+            Opciones pensadas para disfrutar, descansar y vivir nuevas experiencias.
+          </p>
+
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="ventaja-card">
+
+          <div class="icono">
+            💳
+          </div>
+
+          <h4>
+            Precios transparentes
+          </h4>
+
+          <p>
+            Conoce el precio por persona y el total antes de confirmar.
+          </p>
+
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="ventaja-card">
+
+          <div class="icono">
+            🔒
+          </div>
+
+          <h4>
+            Reserva segura
+          </h4>
+
+          <p>
+            Tus datos se validan antes de registrar cada reserva.
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="oferta py-5">
+
+  <div class="container">
+
+    <div class="oferta-card">
+
+      <div>
+
+        <span class="badge bg-danger mb-2">
+          OFERTA DEL MES
+        </span>
+
+        <h2>
+          Descuento especial para tu próxima aventura
+        </h2>
+
+        <p>
+          Reserva uno de nuestros destinos destacados y comienza a planificar hoy.
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-warning btn-lg"
+        (click)="scrollDestinos()">
+
+        Ver ofertas
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<footer class="footer-inicio">
+
+  <div class="container text-center">
+
+    <h4>
+      ✈️ ViajesCL
+    </h4>
+
+    <p>
+      Tu próxima experiencia comienza con una buena elección.
+    </p>
+
+    <p class="mb-0">
+      © 2026 ViajesCL · Desarrollado por Francisca y Jorge · INACAP
+    </p>
+
+  </div>
+
+</footer>

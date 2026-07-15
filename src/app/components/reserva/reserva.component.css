@@ -1,0 +1,152 @@
+.portada {
+  min-height: 420px;
+  background-image:
+    linear-gradient(
+      rgba(0, 38, 77, 0.55),
+      rgba(0, 38, 77, 0.55)
+    ),
+    url('/images/viaje-portada.jpg');
+
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  color: white;
+  padding: 30px;
+}
+
+.portada-contenido {
+  max-width: 800px;
+}
+
+.portada h1 {
+  font-size: 3.4rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.portada p {
+  font-size: 1.3rem;
+  margin-bottom: 25px;
+}
+
+.titulo-principal {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #0d6efd;
+}
+
+.tarjeta-destino {
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tarjeta-destino:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.18) !important;
+}
+
+.imagen-destino {
+  height: 220px;
+  object-fit: cover;
+}
+
+.tarjeta-destino h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.precio-destino {
+  color: #0d6efd;
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.seccion-formulario {
+  background-color: #eef5fb;
+}
+
+.formulario-card {
+  max-width: 720px;
+  border-radius: 22px;
+}
+
+.titulo-seccion {
+  color: #0d6efd;
+  font-weight: 750;
+  margin-bottom: 18px;
+}
+
+.form-control {
+  min-height: 48px;
+  border-radius: 10px;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.destino-seleccionado {
+  background-color: #e7f1ff;
+  color: #084298;
+  border-left: 5px solid #0d6efd;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.resumen-precio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background-color: #ffffff;
+  border: 2px solid #0d6efd;
+  border-radius: 12px;
+
+  padding: 18px;
+  font-size: 1.2rem;
+}
+
+.resumen-precio strong {
+  color: #0d6efd;
+  font-size: 1.6rem;
+}
+
+.footer-viajes {
+  background-color: #082f55;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+@media (max-width: 768px) {
+  .portada {
+    min-height: 330px;
+  }
+
+  .portada h1 {
+    font-size: 2.2rem;
+  }
+
+  .portada p {
+    font-size: 1.05rem;
+  }
+
+  .imagen-destino {
+    height: 200px;
+  }
+
+  .resumen-precio {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
